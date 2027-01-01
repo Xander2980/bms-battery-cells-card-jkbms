@@ -425,6 +425,15 @@ card_mod:
     }
 ```
 
+## Fehlerhilfe
+
+| Problem | Lösung |
+|---|---|
+| Karte wird nicht gefunden | Browser-Cache neu laden (Strg+F5) und die Ressource unter Einstellungen → Dashboards → Ressourcen prüfen |
+| „is not a valid app repository“ | Das Repository in **HACS** hinzufügen, nicht unter den App-Repositories |
+| Werte bleiben leer | `jk_prefix` mit den Entitäts-IDs vergleichen, z. B. `sensor.bms_1_bms_cell_1_volt` → `bms_1` |
+| Laden/Entladen schaltet nicht | Mit `jk_prefix` ist es nur eine Anzeige. Zum Schalten `stat_charge_entity` usw. eintragen |
+
 ## Unterstützen
 
 [![Unterstütze mich auf Ko-fi](https://img.shields.io/badge/Ko--fi-Unterst%C3%BCtze_mich-FF5E5B?style=flat-square&logo=ko-fi&logoColor=white)](https://ko-fi.com/xander29)

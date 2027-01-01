@@ -407,6 +407,15 @@ card_mod:
     }
 ```
 
+## Troubleshooting
+
+| Problem | Solution |
+|---|---|
+| Card not found | Reload the browser cache (Ctrl+F5) and check the resource under Settings → Dashboards → Resources |
+| "is not a valid app repository" | Add the repository in **HACS**, not under the app repositories |
+| Values stay empty | Compare `jk_prefix` with your entity ids, e.g. `sensor.bms_1_bms_cell_1_volt` → `bms_1` |
+| Charge/discharge does not switch | With `jk_prefix` it is display only. To switch, set `stat_charge_entity` etc. |
+
 ## Support
 
 [![Support me on Ko-fi](https://img.shields.io/badge/Ko--fi-Support_me-FF5E5B?style=flat-square&logo=ko-fi&logoColor=white)](https://ko-fi.com/xander29)
