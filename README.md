@@ -4,6 +4,7 @@ Language / Sprache: [English](README.en.md) | [Deutsch](README.md)
 
 [![In HACS öffnen](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=Xander2980&repository=bms-battery-cells-card-jkbms&category=plugin)
 
+[![Release](https://img.shields.io/github/v/release/Xander2980/bms-battery-cells-card-jkbms?logo=github)](https://github.com/Xander2980/bms-battery-cells-card-jkbms/releases)
 [![License MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 [![Ask DeepWiki](https://img.shields.io/badge/Ask-DeepWiki-1e90ff)](https://deepwiki.com/Xander2980/bms-battery-cells-card-jkbms)
 [![HACS validation](https://img.shields.io/github/actions/workflow/status/Xander2980/bms-battery-cells-card-jkbms/validate.yml?label=HACS%20Validation)](https://github.com/Xander2980/bms-battery-cells-card-jkbms/actions?query=workflow%3Avalidate)
