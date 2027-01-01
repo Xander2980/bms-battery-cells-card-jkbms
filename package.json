@@ -1,6 +1,6 @@
 {
   "name": "bms-battery-cells-card-jkbms",
-  "version": "2.1.0-jk.7",
+  "version": "2.1.0-jk.9",
   "description": "Home Assistant Lovelace-Karte f\u00fcr JK-BMS (Fork der BMS Battery Cells Card von jayjojayson)",
   "main": "index.js",
   "directories": {

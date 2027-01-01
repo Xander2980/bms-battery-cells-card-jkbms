@@ -664,7 +664,7 @@ class BmsBatteryCellsCard extends HTMLElement {
             const rows = this._jkSettings.filter(s => s.group === g);
             if (!rows.length) return '';
             return `<div class="jk-set-group"><div class="jk-set-head">${this._localize(key)}</div>${rows.map(s => `
-                <div class="jk-set-row clickable" data-entity="${s.a}"><span class="jk-set-lbl">${this._esc(s.label)}</span><span class="jk-set-val" id="jk-set-${s.idx}">--</span></div>`).join('')}</div>`;
+                <div class="jk-set-row clickable" data-entity="${this._esc(s.a)}"><span class="jk-set-lbl">${this._esc(s.label)}</span><span class="jk-set-val" id="jk-set-${s.idx}">--</span></div>`).join('')}</div>`;
         }).join('');
         return `<details class="box jk-settings" ${this._config.jk_settings_open ? 'open' : ''}>
             <summary><ha-icon icon="mdi:tune-vertical"></ha-icon><span>${this._localize('card.bms_settings')}</span><span class="jk-set-hint">${this._localize('card.bms_settings_hint')}</span></summary>
@@ -1136,7 +1136,7 @@ class BmsBatteryCellsCard extends HTMLElement {
                 .cell-wrapper.cell-item.max-cell { box-shadow: 0 0 8px rgba(244, 67, 54, 0.6) inset; border: 1px solid rgba(244, 67, 54, 0.5); }
                 .custom-tooltip { position: absolute; top: 20%; left: 50%; transform: translateX(-50%); background: rgba(30, 30, 30, 0.95); color: white; padding: 6px 10px; border-radius: 6px; font-size: 12px; font-weight: bold; pointer-events: none; opacity: 0; transition: opacity 0.2s ease-in-out; z-index: 20; white-space: nowrap; border: 1px solid rgba(255,255,255,0.2); box-shadow: 0 4px 8px rgba(0,0,0,0.5); }
                 .cell-wrapper:hover .custom-tooltip, .cell-wrapper.show-tooltip .custom-tooltip { opacity: 1; }
-                .cell-track-bg { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: ${this._getCellBackground()}; opacity: ${cell_background_opacity}; z-index: 0; border-radius: 6px; overflow: hidden; }
+                .cell-track-bg { position: absolute; top: 0; left: 0; right: 0; bottom: 0; opacity: ${cell_background_opacity}; z-index: 0; border-radius: 6px; overflow: hidden; }
                 .cell-bar { position: absolute; ${horizontal_layout ? 'top: 0; bottom: 0; left: 0;' : 'bottom: 0; left: 0; right: 0;'} background: pink; ${horizontal_layout ? 'border-right: var(--bar-border-width) solid rgba(255, 255, 255, 0.6);' : 'border-top: var(--bar-border-width) solid rgba(255, 255, 255, 0.6);'} z-index: 1; transition: var(--bar-transition); ${horizontal_layout ? 'border-radius: 0 4px 4px 0;' : 'border-radius: 4px 4px 0 0;'} opacity: ${cell_bar_opacity}; box-shadow: 0 -2px 8px rgba(0,0,0,0.3); overflow: hidden; }
                 .cell-bar.is-charging .charging-overlay { opacity: 1; animation: ${horizontal_layout ? 'shimmer-move-right' : 'shimmer-move-up'} 2s infinite linear; }
                 .cell-bar.is-discharging .charging-overlay { opacity: 1; animation: ${horizontal_layout ? 'shimmer-move-right' : 'shimmer-move-up'} 2s infinite linear reverse; }
@@ -1168,6 +1168,7 @@ class BmsBatteryCellsCard extends HTMLElement {
         else { containerHtml = `<div class="main-container cells-container">${cells.map((cell, index) => this._renderCellHtml(cell, index)).join('')}${this._config.show_legend ? `<div class="legend-col">${scaleLabels.map(l => `<span>${l}</span>`).join('')}</div>` : ''}</div>`; }
         const html = `<ha-card><div class="header card-header"><div class="title">${this._esc(title ?? this._localize('card.default_title'))}</div><div class="sub-info-row" id="sub-info-container"></div><div class="stats" id="stats-container"></div></div>${containerHtml}</ha-card>`;
         this.shadowRoot.innerHTML = style + html;
+        this._applyCellBackground();
         this._setupTooltips();
     }
 
@@ -1280,7 +1281,7 @@ class BmsBatteryCellsCard extends HTMLElement {
                     const tCelsius = this._tempToCelsius(valNum, tUnit);
                     const tColor = (tCelsius < 12) ? '#42a5f5' : ((tCelsius > 28) ? '#ef5350' : 'var(--secondary-text-color)');
                     el.style.color = tColor;
-                    const content = `<ha-icon icon="mdi:thermometer" style="${'color:'+tColor }"></ha-icon><span>${valFormatted}${tUnit}</span>`;
+                    const content = `<ha-icon icon="mdi:thermometer" style="${'color:'+tColor }"></ha-icon><span>${valFormatted}${this._esc(tUnit)}</span>`;
                     if(el.innerHTML !== content) el.innerHTML = content;
                     el.onclick = (e) => { e.stopPropagation(); this._fireMoreInfo(temp_entity); };
                 });
@@ -1516,7 +1517,7 @@ class BmsBatteryCellsCard extends HTMLElement {
                 .cell-wrapper.cell-item.max-cell { box-shadow: 0 0 8px rgba(244, 67, 54, 0.6) inset; border: 1px solid rgba(244, 67, 54, 0.5); }
                 .custom-tooltip { position: absolute; top: 20%; left: 50%; transform: translateX(-50%); background: rgba(30, 30, 30, 0.95); color: white; padding: 6px 10px; border-radius: 6px; font-size: 12px; font-weight: bold; pointer-events: none; opacity: 0; transition: opacity 0.2s ease-in-out; z-index: 20; white-space: nowrap; border: 1px solid rgba(255,255,255,0.2); box-shadow: 0 4px 8px rgba(0,0,0,0.5); }
                 .cell-wrapper:hover .custom-tooltip, .cell-wrapper.show-tooltip .custom-tooltip { opacity: 1; }
-                .cell-track-bg { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: ${this._getCellBackground()}; opacity: ${cell_background_opacity}; z-index: 0; border-radius: 6px; overflow: hidden; }
+                .cell-track-bg { position: absolute; top: 0; left: 0; right: 0; bottom: 0; opacity: ${cell_background_opacity}; z-index: 0; border-radius: 6px; overflow: hidden; }
                 .cell-bar { position: absolute; ${horizontal_layout ? 'top: 0; bottom: 0; left: 0;' : 'bottom: 0; left: 0; right: 0;'} background: pink; ${horizontal_layout ? 'border-right: var(--bar-border-width) solid rgba(255, 255, 255, 0.6);' : 'border-top: var(--bar-border-width) solid rgba(255, 255, 255, 0.6);'} z-index: 1; transition: var(--bar-transition); ${horizontal_layout ? 'border-radius: 0 4px 4px 0;' : 'border-radius: 4px 4px 0 0;'} opacity: ${cell_bar_opacity}; box-shadow: 0 -2px 8px rgba(0,0,0,0.3); overflow: hidden; }
                 .cell-bar.is-charging .charging-overlay { opacity: 1; animation: ${horizontal_layout ? 'shimmer-move-right' : 'shimmer-move-up'} 2s infinite linear; }
                 .cell-bar.is-discharging .charging-overlay { opacity: 1; animation: ${horizontal_layout ? 'shimmer-move-right' : 'shimmer-move-up'} 2s infinite linear reverse; }
@@ -1676,7 +1677,7 @@ class BmsBatteryCellsCard extends HTMLElement {
                 ${this._jkInfoEnabled() ? this._renderJkBlockHtml() : ''}
                 ${show_charts !== false ? `
                 <div class="row col-2">
-                    <div class="box chart-box clickable" data-entity="${this._config.total_voltage_entity}" id="chart-voltage">
+                    <div class="box chart-box clickable" data-entity="${this._esc(this._config.total_voltage_entity)}" id="chart-voltage">
                         <div class="box-title">
                             <span>${this._localize('card.batt_voltage')}</span>
                             <span style="color:#039be5">V</span>
@@ -1689,7 +1690,7 @@ class BmsBatteryCellsCard extends HTMLElement {
                         </div>
                     </div>
                     
-                    <div class="box chart-box clickable" data-entity="${this._config.cell_diff_sensor}" id="chart-delta">
+                    <div class="box chart-box clickable" data-entity="${this._esc(this._config.cell_diff_sensor)}" id="chart-delta">
                         <div class="box-title">
                             <span>${this._localize('card.delta_cell_vol')}</span>
                             <ha-icon icon="mdi:delta" style="width:16px; height:16px; color:#1e88e5"></ha-icon>
@@ -1728,22 +1729,22 @@ class BmsBatteryCellsCard extends HTMLElement {
                 </div>
 
                 <div class="row col-3">
-                    <div class="box big-stat clickable" data-entity="${this._config.total_voltage_entity}">
+                    <div class="box big-stat clickable" data-entity="${this._esc(this._config.total_voltage_entity)}">
                         <span id="d-big-volt" class="box-val val-green">-- V</span>
                     </div>
-                    <div class="box big-stat clickable" data-entity="${this._config.total_current_entity}">
+                    <div class="box big-stat clickable" data-entity="${this._esc(this._config.total_current_entity)}">
                         <span id="d-big-curr" class="box-val val-green">-- A</span>
                     </div>
-                    <div class="box big-stat clickable" data-entity="${this._config.watt_entity}">
+                    <div class="box big-stat clickable" data-entity="${this._esc(this._config.watt_entity)}">
                         <span id="d-big-watt" class="box-val val-green">-- W</span>
                     </div>
                 </div>
 
                 <div class="row col-2">
-                     <div class="box soc-box clickable" data-entity="${this._config.soc_entity}" style="flex-direction:row;">
+                     <div class="box soc-box clickable" data-entity="${this._esc(this._config.soc_entity)}" style="flex-direction:row;">
                         <span class="soc-title">${this._localize('card.soc')} :</span> <span id="d-soc" class="box-val-soc" style="color:#4caf50;">-- %</span>
                      </div>
-                     <div class="box soc-box clickable" data-entity="${this._config.soh_entity}" style="flex-direction:row;">
+                     <div class="box soc-box clickable" data-entity="${this._esc(this._config.soh_entity)}" style="flex-direction:row;">
                         <span class="soc-title">${this._localize('card.soh')} :</span> <span id="d-soh" class="box-val-soc" style="color:#4caf50;">-- %</span>
                      </div>
                 </div>
@@ -1760,6 +1761,7 @@ class BmsBatteryCellsCard extends HTMLElement {
         `;
 
         this.shadowRoot.innerHTML = style + html;
+        this._applyCellBackground();
 
         this.shadowRoot.querySelector('ha-card').addEventListener('click', (e) => {
             const target = e.target.closest('.clickable');
@@ -1804,18 +1806,18 @@ class BmsBatteryCellsCard extends HTMLElement {
         // Kompakte Info-Zeile: Ladephase + Hinweise (nur wenn aktiv). Leer -> ausgeblendet.
         const phase = (c.charge_status_entity || c.charger_entity || c.precharge_entity || c.balancer_status_entity) ? `
             <div class="jk-info" id="jk-info">
-                ${c.charge_status_entity ? `<span class="jk-chip clickable" id="jk-phase-chip" data-entity="${c.charge_status_entity}"><span class="jk-lbl">${this._localize('card.charge_phase')}</span> <b id="jk-phase">--</b></span>` : ''}
-                ${c.balancer_status_entity ? `<span class="jk-chip warn clickable icon-only" id="jk-chip-balancer" data-entity="${c.balancer_status_entity}"><ha-icon icon="mdi:scale-balance"></ha-icon></span>` : ''}
-                ${c.charger_entity ? `<span class="jk-chip ok clickable icon-only" id="jk-chip-charger" data-entity="${c.charger_entity}" title="${this._localize('card.charger')}"><ha-icon icon="mdi:power-plug"></ha-icon></span>` : ''}
-                ${c.precharge_entity ? `<span class="jk-chip ok clickable icon-only" id="jk-chip-precharge" data-entity="${c.precharge_entity}" title="${this._localize('card.precharge')}"><ha-icon icon="mdi:flash"></ha-icon></span>` : ''}
+                ${c.charge_status_entity ? `<span class="jk-chip clickable" id="jk-phase-chip" data-entity="${this._esc(c.charge_status_entity)}"><span class="jk-lbl">${this._localize('card.charge_phase')}</span> <b id="jk-phase">--</b></span>` : ''}
+                ${c.balancer_status_entity ? `<span class="jk-chip warn clickable icon-only" id="jk-chip-balancer" data-entity="${this._esc(c.balancer_status_entity)}"><ha-icon icon="mdi:scale-balance"></ha-icon></span>` : ''}
+                ${c.charger_entity ? `<span class="jk-chip ok clickable icon-only" id="jk-chip-charger" data-entity="${this._esc(c.charger_entity)}" title="${this._localize('card.charger')}"><ha-icon icon="mdi:power-plug"></ha-icon></span>` : ''}
+                ${c.precharge_entity ? `<span class="jk-chip ok clickable icon-only" id="jk-chip-precharge" data-entity="${this._esc(c.precharge_entity)}" title="${this._localize('card.precharge')}"><ha-icon icon="mdi:flash"></ha-icon></span>` : ''}
             </div>` : '';
         const tempPills = temps.map((k, i) => `
-            <div class="jk-pill clickable" data-entity="${c[k]}">
+            <div class="jk-pill clickable" data-entity="${this._esc(c[k])}">
                 <span class="jk-lbl">T${i + 1}</span>
                 <span class="jk-val" id="jk-${k}">--</span>
             </div>`).join('');
         const alarm = (c.alarm_entity || c.alarm_list_entity) ? `
-            <div class="jk-alarm ok clickable" id="jk-alarm" data-entity="${c.alarm_list_entity || c.alarm_entity}">
+            <div class="jk-alarm ok clickable" id="jk-alarm" data-entity="${this._esc(c.alarm_list_entity || c.alarm_entity)}">
                 <ha-icon id="jk-alarm-icon" icon="mdi:shield-check"></ha-icon><span class="jk-alarm-txt" id="jk-alarm-txt">--</span>
             </div>` : '';
         const tempsRow = temps.length ? `<div class="jk-temps" style="grid-template-columns: repeat(${temps.length}, 1fr);">${tempPills}</div>` : '';
@@ -1931,6 +1933,12 @@ class BmsBatteryCellsCard extends HTMLElement {
         return { str: `${parseFloat(r.toFixed(3))} ${unit}`, mohm: null };
     }
 
+    // Konfigurationswert nie in den <style>-Block schreiben, sondern als Style-Eigenschaft setzen
+    _applyCellBackground() {
+        const background = this._getCellBackground();
+        this.shadowRoot.querySelectorAll('.cell-track-bg').forEach(el => { el.style.background = background; });
+    }
+
     _getCellBackground() { 
         const { horizontal_layout, cell_background_color} = this._config;
 
@@ -2024,9 +2032,9 @@ class BmsBatteryCellsCard extends HTMLElement {
             // Issue #12: temperatures use the unit of the entity (°C / °F / K)
             if (isTemp) unit = this._getTempUnit(c[confKey]);
 
-            const valStr = val !== null ? val + (unit ? ' ' + unit : '') : '--';
+            const valStr = val !== null ? val + (unit ? ' ' + this._esc(unit) : '') : '--';
             const cls = isTemp ? 'detail-val-txt temp' : 'detail-val-txt';
-            list.push(`<div class="detail-item clickable" data-entity="${c[confKey]}"><span class="detail-label">${this._localize(labelKey)} :</span><span class="${cls}">${valStr}</span></div>`);
+            list.push(`<div class="detail-item clickable" data-entity="${this._esc(c[confKey])}"><span class="detail-label">${this._localize(labelKey)} :</span><span class="${cls}">${valStr}</span></div>`);
         };
 		
         addIfConf(leftList, 'capacity_entity', 'card.batt_capacity', 'Ah', false, 0);
@@ -2049,7 +2057,7 @@ class BmsBatteryCellsCard extends HTMLElement {
         addIfConf(leftList, 'temp_entity', 'editor.temp', '°C', true, 1);
         if (c.battery_type_entity) {
             const bt = this._getState(c.battery_type_entity);
-            leftList.push(`<div class="detail-item clickable" data-entity="${c.battery_type_entity}"><span class="detail-label">${this._localize('card.battery_type')} :</span><span class="detail-val-txt">${this._esc(bt && !['unknown','unavailable'].includes(bt) ? bt : '--')}</span></div>`);
+            leftList.push(`<div class="detail-item clickable" data-entity="${this._esc(c.battery_type_entity)}"><span class="detail-label">${this._localize('card.battery_type')} :</span><span class="detail-val-txt">${this._esc(bt && !['unknown','unavailable'].includes(bt) ? bt : '--')}</span></div>`);
         }
         // Heizstrom nur zeigen, wenn die Heizung läuft oder Strom fließt
         if (c.heating_current_entity) {
@@ -2070,7 +2078,7 @@ class BmsBatteryCellsCard extends HTMLElement {
         if (c.runtime_entity || c.runtime_seconds_entity) {
             const rtSec = c.runtime_seconds_entity ? this._parseNumber(c.runtime_seconds_entity) : null;
             const rt = rtSec !== null ? this._formatDuration(rtSec, false) : this._getState(c.runtime_entity);
-            rightList.push(`<div class="detail-item clickable" data-entity="${c.runtime_entity || c.runtime_seconds_entity}"><span class="detail-label">${this._localize('card.runtime')} :</span><span class="detail-val-txt">${this._esc(rt && !['unknown','unavailable'].includes(rt) ? rt : '--')}</span></div>`);
+            rightList.push(`<div class="detail-item clickable" data-entity="${this._esc(c.runtime_entity || c.runtime_seconds_entity)}"><span class="detail-label">${this._localize('card.runtime')} :</span><span class="detail-val-txt">${this._esc(rt && !['unknown','unavailable'].includes(rt) ? rt : '--')}</span></div>`);
         }
         
         // Issue #5: delta always in mV (unit_of_measurement of the sensor, fallback: value < 1 = Volt)
@@ -2079,7 +2087,7 @@ class BmsBatteryCellsCard extends HTMLElement {
         const deltaStr = deltaDisplay !== null ? (deltaDisplay/1000).toFixed(3) + ' V' : '--';
         const deltaEnt = c.cell_diff_sensor || '';
         const deltaClass = deltaEnt ? 'detail-item clickable' : 'detail-item';
-        rightList.push(`<div class="${deltaClass}" data-entity="${deltaEnt}"><span class="detail-label">${this._localize('card.delta_cell_vol')} :</span><span class="detail-val-txt">${deltaStr}</span></div>`);
+        rightList.push(`<div class="${deltaClass}" data-entity="${this._esc(deltaEnt)}"><span class="detail-label">${this._localize('card.delta_cell_vol')} :</span><span class="detail-val-txt">${deltaStr}</span></div>`);
         
         addIfConf(rightList, 'temp_mos_entity', 'card.mos_temp', '°C', true, 1); // PR #13 (evilstan): 1 Nachkommastelle
         addIfConf(rightList, 'balance_current_entity', 'card.balance_current', 'A', false, 3);
@@ -2205,13 +2213,13 @@ class BmsBatteryCellsCard extends HTMLElement {
                         let resStr = ''; let isMax = false;
                         if (cell.resistance_entity) {
                             const f = this._formatResistance(cell.resistance_entity);
-                            resStr = f.str;
+                            resStr = this._esc(f.str);
                             isMax = f.mohm !== null && maxRes > 0 && f.mohm === maxRes;
                         }
-                        resHtml = `<span class="cell-res clickable ${isMax ? 'res-max' : ''}" ${cell.resistance_entity ? `data-entity="${cell.resistance_entity}"` : ''} ${isMax ? `title="${this._localize('card.max_res')}"` : ''}>${resStr}</span>`;
+                        resHtml = `<span class="cell-res clickable ${isMax ? 'res-max' : ''}" ${cell.resistance_entity ? `data-entity="${this._esc(cell.resistance_entity)}"` : ''} ${isMax ? `title="${this._localize('card.max_res')}"` : ''}>${resStr}</span>`;
                     }
 
-                    cellListHtml[colIdx].push(`<div class="cell-text-row clickable" data-entity="${cell.entity}"><span><span class="cell-num">${String(i+1).padStart(2,'0')}.</span><span class="cell-v">${val !== null ? val.toFixed(3) + ' V' : '--'}</span></span>${resHtml}${balHtml}</div>`);
+                    cellListHtml[colIdx].push(`<div class="cell-text-row clickable" data-entity="${this._esc(cell.entity)}"><span><span class="cell-num">${String(i+1).padStart(2,'0')}.</span><span class="cell-v">${val !== null ? val.toFixed(3) + ' V' : '--'}</span></span>${resHtml}${balHtml}</div>`);
                 }
             });
             setHtml(listContainer, `<div class="cell-list-col">${cellListHtml[0].join('')}</div><div class="cell-list-col">${cellListHtml[1].join('')}</div>`);
