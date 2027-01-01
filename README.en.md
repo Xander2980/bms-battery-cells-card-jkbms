@@ -124,6 +124,11 @@ If you like this custom card, I would really appreciate a star rating ⭐. Thank
 
 ---
 
+## Requirements
+
+- Home Assistant with [HACS](https://hacs.xyz) (or manual installation)
+- Sensors of your JK-BMS, e.g. from the [jkbms-rs485-addon](https://github.com/Xander2980/jkbms-rs485-addon) add-on
+
 ## Installation
 
 ### HACS (Recommended)

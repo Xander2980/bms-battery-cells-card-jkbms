@@ -142,6 +142,11 @@ Wenn euch die custom Card gefällt, würde ich mich sehr über eine Sternebewert
 
 ---
 
+## Voraussetzungen
+
+- Home Assistant mit [HACS](https://hacs.xyz) (oder manuelle Installation)
+- Sensoren deines JK-BMS, z. B. vom Add-on [jkbms-rs485-addon](https://github.com/Xander2980/jkbms-rs485-addon)
+
 ## Installation
 
 ### HACS (Empfohlen)
