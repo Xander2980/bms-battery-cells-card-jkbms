@@ -1,11 +1,20 @@
-[![HACS Custom](https://img.shields.io/badge/HACS-Custom-orange.svg)](https://hacs.xyz/docs/faq/custom_repositories/)
-[![HACS validation](https://img.shields.io/github/actions/workflow/status/Xander2980/bms-battery-cells-card-jkbms/validate.yml?label=HACS%20Validation)](https://github.com/Xander2980/bms-battery-cells-card-jkbms/actions?query=workflow%3Avalidate)
-[![GitHub release](https://img.shields.io/github/release/Xander2980/bms-battery-cells-card-jkbms?include_prereleases=&sort=semver&color=blue)](https://github.com/Xander2980/bms-battery-cells-card-jkbms/releases/)
-![Downloads](https://img.shields.io/github/downloads/Xander2980/bms-battery-cells-card-jkbms/total?label=Downloads&color=blue)
-[![README Deutsch](https://img.shields.io/badge/README-DE-orange)](https://github.com/Xander2980/bms-battery-cells-card-jkbms/blob/main/docs/README-de.md)
-[![stars](https://img.shields.io/github/stars/Xander2980/bms-battery-cells-card-jkbms)](https://github.com/Xander2980/bms-battery-cells-card-jkbms/stargazers)
-
 # BMS Battery Cells Card – JK-BMS-Fork
+
+Language / Sprache: [English](README.en.md) | [Deutsch](README.md)
+
+[![In HACS öffnen](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=Xander2980&repository=bms-battery-cells-card-jkbms&category=plugin)
+
+[![License MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+[![Ask DeepWiki](https://img.shields.io/badge/Ask-DeepWiki-1e90ff)](https://deepwiki.com/Xander2980/bms-battery-cells-card-jkbms)
+[![HACS validation](https://img.shields.io/github/actions/workflow/status/Xander2980/bms-battery-cells-card-jkbms/validate.yml?label=HACS%20Validation)](https://github.com/Xander2980/bms-battery-cells-card-jkbms/actions?query=workflow%3Avalidate)
+
+Inoffizielles Projekt, nicht von JK-BMS.
+
+### 💚 Support mich: ein Kaffee für die Zellbalken ☕📊
+
+**Alle Balken gleich hoch? Nur mein Kaffeebalken steht auf Min.** Heb ihn an. 💚
+
+[![Unterstütze mich auf Ko-fi](https://img.shields.io/badge/Ko--fi-Unterst%C3%BCtze_mich-FF5E5B?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/xander29)
 
 Fork der [BMS Battery Cells Card](https://github.com/jayjojayson/bms-battery-cells-card) von jayjojayson (Stand v_2.0), erweitert für das **JK-BMS** mit dem Add-on [jkbms-rs485-addon (Fork Xander2980)](https://github.com/Xander2980/jkbms-rs485-addon) (ab 4.2; läuft auch mit dem Original von jean-luc1203).
 
@@ -78,182 +87,180 @@ Erwartete Entitäten (Präfix `p`): `sensor.p_bms_cell_N_volt`, `sensor.p_bms_ce
 
 # BMS Battery Cells Card
 
-Visualization of individual cell voltages of your battery storage system (BMS)
+Visualisierung der Einzelzellenspannungen deines Batteriespeichersystems (BMS)
 
-The 🔋 BMS Battery Cells Card is a custom Lovelace card for visualizing the individual cell voltages of your battery storage system (BMS). It provides a clear overview of the status of all cells, including min/max values and balancing status.
+Die 🔋 **BMS Battery Cells Card** ist eine benutzerdefinierte Lovelace-Karte zur Visualisierung der einzelnen Zellspannungen deines Batteriespeichers (BMS). Sie bietet eine übersichtliche Darstellung des Zustands aller Zellen, inklusive Min/Max-Werten und Balancing-Status.
 
-The card can be fully configured via the card editor user interface.
-You need the corresponding entities from your BMS (e.g. Victron, JK-BMS, Daly, Seplos, JBD) that provide the cell voltages in Home Assistant.
-Regular batteries (AGM and similar with 12, 24v or 48v) also work, as long as you have suitable entities available in Home Assistant.
+Die Karte ist vollständig über die Benutzeroberfläche des Karteneditors konfigurierbar.
+Du benötigst die entsprechenden Entitäten deines BMS (z.B. Victron, JK-BMS, Daly), die die Zellspannungen in Home Assistant bereitstellen.
+Es funktionieren natürlich auch normale Batterien (AGM und Co mit 12, 24v oder 48v) soweit ihr dafür Entitäten in HA erhaltet.
 
-Supported card languages are English, German, French and Greek. If you need other languages as well, tell me.
-
-If you like this custom card, I would really appreciate a star rating ⭐. Thanks 🤗
+Wenn euch die custom Card gefällt, würde ich mich sehr über eine Sternebewertung ⭐ freuen. Danke 🤗
 
 ## Features
 
-### 🔋 **Visualizations & Layouts**
+### 📊 **Visualisierung & Layouts**
 
-- **Individual Cell Voltage:** Bar charts with dynamic color thresholds (Min/Max/Avg)
-- **Multiple Layout Modes:**
-  - 📏 **Standard View:** Classic bar chart visualization
-  - 📋 **Table View:** Compact grid showing only numbers (no bars)
-  - 📃 **List View:** Horizontal layout for a list-like appearance
-  - 🎛️ **Detailed View:** A full BMS dashboard view
-- **Compact Mode:** Option to hide bars and show only header stats
-- **Animations:** Charging (power in) and Discharging (power out) animations on cell bars
+- **Einzelzellspannungen:** Balkendiagramme mit dynamischen Farbschwellen (Min/Max/Avg)
+- **Verschiedene Layout-Modi:**
+  - 📏 **Standardansicht:** Klassische Balkenansicht
+  - 📋 **Tabellenansicht:** Kompaktes Raster nur mit Zahlenwerten (ohne Balken)
+  - 📃 **Listenansicht:** Horizontales Layout für eine listenartige Darstellung
+  - 🎛️ **Detailansicht:** Ein vollständiges BMS-Dashboard
+- **Kompaktmodus:** Option, die Balken auszublenden und nur Header-Statistiken anzuzeigen
+- **Animationen:** Lade- (Power in) und Entladeanimationen (Power out) auf den Zellbalken
 
-### 📈 **Detailed View (optional)**
+### 📈 **Detaillierte Ansicht (optional)**
 
-- **Integrated Charts:** Live history graphs for **Total Voltage** and **Cell Delta** (using Chart.js)
-- **Extended BMS Metrics:** Display of **SoH**, **Cycles**, **Capacity** (Ah), and **MOS Temperature**
-- **Remaining Capacity:** Auto-calculation based on Amp-hours and SoC
-- **Cell List:** detailed table of all cell voltages including individual balancing status
-- **Hybrid View:** Option to show the standard cell bars _inside_ the detailed view
+- **Integrierte Diagramme:** Live-Verlaufsgrafiken für **Gesamtspannung** und **Zelldelta** (via Chart.js)
+- **Erweiterte BMS-Metriken:** Anzeige von **SoH**, **Ladezyklen**, **Kapazität** (Ah) und **MOS-Temperatur**
+- **Restkapazität:** Automatische Berechnung basierend auf der Batteriekapazität (Ah) und dem SoC
+- **Zellliste:** Detaillierte Tabelle aller Einzelzellspannungen inklusive individuellem Balancing-Status
+- **Hybrid-Ansicht:** Option, die Standard-Zellbalken zusätzlich _innerhalb_ der Detailansicht anzuzeigen
 
-### ⚡ **BMS Control & Interactive Elements**
+### ⚡ **BMS Steuerung & Interaktion**
 
-- **Interactive Status Switches:** Toggle **Charge**, **Discharge**, and **Balance** directly from the card (supports Switches, Input Booleans, and Input Selects)
-- **Custom State Logic:** Define custom values for "On" and "Off" states (e.g., `True`/`False`, `On`/`Off`)
-- **Balance Switch:** for BMS like seplos, tdt BMS, daily or jbd
-- **Balance Sensor:** Define a Balance Sensor for each cell (like JK-BMS)
-- **Click Actions:** Click on sensors, charts, or cells to open the Home Assistant "More Info" dialog
+- **Interaktive Statusschalter:** Steuerung von **Laden**, **Entladen** und **Balancing** direkt aus der Karte (unterstützt Switches, Input Booleans und Input Selects)
+- **Benutzerdefinierte Zustandslogik:** Definition eigener Werte für "Ein" und "Aus" Status (z. B. `True`/`False`, `On`/`Off`, `Balancing`)
+- **Balance-Schalter:** Für BMS wie Seplos, TDT, Daily oder JBD
+- **Balance-Sensor:** Definiere einen Balance-Sensor für jede Zelle (wie JK-BMS)
+- **Klick-Aktionen:** Ein Klick auf Sensoren, Diagramme oder Zellen öffnet den standard Home Assistant "More Info" Dialog
 
-### 📉 **Statistics & Monitoring**
+### 📉 **Statistiken & Überwachung**
 
-- **Real-time Stats:** Total Voltage, Current, Power (Watt), and Temperature
-- **Smart Delta Calculation:** Automatically calculates the difference between Min and Max cells (or uses an external sensor)
-- **Min/Max Indicators:** Visual highlighting of the highest and lowest voltage cells
-- **Average Voltage:** Option to display the calculated average cell voltage
+- **Echtzeit-Statistiken:** Gesamtspannung, Strom, Leistung (Watt) und Temperatur
+- **Smarte Delta-Berechnung:** Berechnet automatisch den Uterschied zwischen Min- und Max-Zellen (oder nutzt einen externen Sensor)
+- **Min/Max Indikatoren:** Visuelle Hervorhebung der Zellen mit der höchsten und niedrigsten Spannung
+- **Durchschnittsspannung:** Option zur Anzeige der berechneten durchschnittlichen Zellspannung
 
-### ⚙️ **Configuration & Customization**
+### ⚙️ **Konfiguration & Anpassung**
 
-- **UI Editor:** Fully configurable via the Home Assistant UI editor (no YAML required)
-- **Thresholds:** Adjustable Minimum and Maximum voltage for color scaling
-- **Visual Tweaks:** Options for thicker borders, hiding header values, and a lot more
+- **UI Editor:** Vollständig konfigurierbar über den Home Assistant UI-Editor (kein YAML erforderlich)
+- **Grenzwerte:** Einstellbare Minimal- und Maximalspannung für die Farbskalierung
+- **Optische Anpassungen:** Optionen für dickere Rahmen, Ausblenden von Header-Werten und vieles mehr
 
 ---
 
 ## Installation
 
-### HACS (Recommended)
+### HACS (Empfohlen)
 
-- Add the GitHub repository via the link in Home Assistant.
+- Das github über den Link in Home Assistant einfügen.
 
   [![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=Xander2980&repository=bms-battery-cells-card-jkbms&category=plugin)
 
-- The "BMS Battery Cells Card (JK-BMS)" should now be available in HACS. Click "INSTALL".
-- The resource will be automatically added to your Lovelace configuration.
+- Die "BMS Battery Cells Card (JK-BMS)" sollte nun in HACS verfügbar sein. Klicke auf "INSTALLIEREN" ("INSTALL").
+- Die Ressource wird automatisch zu deiner Lovelace-Konfiguration hinzugefügt.
 
 <details>
-  <summary> <b>Manual Installation via Hacs</b></summary>
+  <summary> <b>Manuelle Installation über Hacs</b></summary>
 
-### Manual Installation via Hacs
+### Manuelle Installation über Hacs
 
-Open HACS in Home Assistant..
+Öffne HACS in Home Assistant.
 
-- Click the three dots in the upper right corner.
-- Select "Custom repositories".
-- Add `https://github.com/Xander2980/bms-battery-cells-card-jkbms` and select "Dashboard" as the type.
-- Click "ADD".
-- The "BMS Battery Cells Card (JK-BMS)" should now be available in HACS. Click "INSTALL".
-- The resource will be automatically added to your Lovelace configuration.
+- Klicke auf die drei Punkte in der oberen rechten Ecke.
+- Wähle "Benutzerdefinierte Repositories" ("Custom repositories") aus.
+- Füge `https://github.com/Xander2980/bms-battery-cells-card-jkbms` hinzu und wähle "Dashboard" als Typ.
+- Klicke auf "HINZUFÜGEN" ("ADD").
+- Die "BMS Battery Cells Card (JK-BMS)" sollte nun in HACS verfügbar sein. Klicke auf "INSTALLIEREN" ("INSTALL").
+- Die Ressource wird automatisch zu deiner Lovelace-Konfiguration hinzugefügt.
 </details>
 
 <details>
-  <summary> <b>Manual Installation in HA</b></summary>  
+  <summary> <b>Manuelle Installation in HA</b></summary>  
  
-### Manual  Installation in HA
-1.  **Download files:**
-    * Download the dist/bms-battery-cells-card-jkbms.js from this repository.
+### Manuelle Installation in HA
+1.  **Dateien herunterladen:**
+    * Lade die `dist/bms-battery-cells-card-jkbms.js` aus diesem Repository herunter.
 
-2.  **import files to Home Assistant:**
-    - Create a new folder named `bms-battery-cells-card-jkbms` in the `www/community`-directory of your Home Assistant configuration. (The www directory is located in the same folder as your configuration.yaml).
-    - Copy all downloaded files into this new folder. Your folder structure should look like this:
+2.  **Dateien in Home Assistant hochladen:**
+    - Erstelle einen neuen Ordner namens `bms-battery-cells-card-jkbms` im `www/community`-Verzeichnis deiner Home Assistant-Konfiguration. (Das `www`-Verzeichnis befindet sich im selben Ordner wie deine `configuration.yaml`).
+    - Kopiere **alle heruntergeladenen Dateien** in diesen neuen Ordner. Deine Ordnerstruktur sollte wie folgt aussehen:
       ```
       /config/www/community/bms-battery-cells-card-jkbms/bms-battery-cells-card-jkbms.js
       ```
 
-3.  **Add the resource to Home Assistant::**
-_ In Home Assistant, go to Settings > Dashboards.
-_ Click the three-dot menu in the top right corner and select Resources.
-_ Click + Add resource.
-_ Enter /local/community/bms-battery-cells-card-jkbms/bms-battery-cells-card-jkbms.js as the URL.
-_ Select JavaScript module as the resource type.
-_ Click Create.
+3.  **Ressource zu Home Assistant hinzufügen:**
+_ Gehe in Home Assistant zu **Einstellungen > Dashboards**.
+_ Klicke auf das Menü mit den drei Punkten oben rechts und wähle **Ressourcen**.
+_ Klicke auf **+ Ressource hinzufügen**.
+_ Gebe als URL `/local/community/bms-battery-cells-card-jkbms/bms-battery-cells-card-jkbms.js` ein.
+_ Wähle als Ressourcentyp **JavaScript-Modul**.
+_ Klicke auf **Erstellen**.
 </details>
 
 ---
 
-## Configuration
+## Konfiguration
 
-After installation, you can add the card to your dashboard:
+Nach der Installation kannst du die Karte zu deinem Dashboard hinzufügen:
 
-1.  **Enable edit mode:**
-    - Open the dashboard where you want to add the card and click **Edit.**.
+1.  **Bearbeitungsmodus aktivieren:**
+    - Öffne das Dashboard, zu dem die Karte hinzufügt werden soll, und klicke auf **Bearbeiten**.
 
-2.  **Add card:**
-    - Click + Add card and search for **"BMS Battery Cells Card"**.
+2.  **Karte hinzufügen:**
+    - Klicke auf **+ Karte hinzufügen** und suche nach der **"BMS Battery Cells Card"**.
 
-3.  **Configure options:**
-    - A configuration dialog will open where all settings can be conveniently adjusted.
-    - **BMS Entity:** The main entity or list of sensors.
-    - **Voltage Range:** Define the minimum and maximum voltage for the graphical display.
-    - **Details:** Display additional values ​​such as battery power, temperature, delta, or average voltage.
+3.  **Optionen konfigurieren:**
+    - Ein Konfigurationsfenster wird angezeigt, in dem alle Einstellungen bequem angepasst werden können.
+    - **BMS Entity:** Die Hauptentitäten oder Liste der Sensoren.
+    - **Voltage Range:** Definiere Min und Max Spannung für die grafische Darstellung.
+    - **Details:** Blende Zusatzwerte wie Battery Power, Temp, Drif oder Durschnittsspannung an.
 
 ---
 
-## YAML-Mode (optinal)
+## YAML-Modus (Alternative)
 
-Although UI configuration is recommended, the map can also be configured manually via the YAML editor:
+Obwohl die UI-Konfiguration empfohlen wird, kann die Karte auch manuell über den YAML-Editor konfiguriert werden:
 
-### Options
+### Optionen
 
-| name                      | type      | required | description                                                        | default             |
-| ------------------------- | --------- | -------- | ------------------------------------------------------------------ | ------------------- |
-| `type`                    | `string`  | Yes      | Card type definition. Must be `custom:bms-battery-cells-card-jkbms`.     |                     |
-| `title`                   | `string`  | No       | Title displayed at the top of the card. Without a title, a default in the Home Assistant language is used. | e.g. `"Battery Cells"` |
-| `cells`                   | `list`    | Yes      | List of cell definitions (entity + name).                          | 4 example cells     |
-| `cells[].entity`          | `string`  | Yes      | Sensor entity representing the cell voltage.                       |                     |
-| `cells[].name`            | `string`  | No       | Display name of the cell.                                          | Cell index          |
-| `show_legend`             | `boolean` | No       | Show voltage scale (Y-axis) on the left side.                      | `true`              |
-| `container_padding`       | `number`  | No       | Inner padding of the card container (px).                          | `16`                |
-| `card_height`             | `number`  | No       | Fixed height of the card in pixels.                                | `380`               |
-| `cell_gap`                | `number`  | No       | Gap between individual cells (px).                                 | `4`                 |
-| `show_values`             | `boolean` | No       | Display voltage values inside each cell.                           | `true`              |
-| `show_values_on_top`      | `boolean` | No       | Display statistic values above icons instead of inline.            | `false`             |
-| `enable_animations`       | `boolean` | No       | Enable charging/discharging animations.                            | `true`              |
-| `min_voltage`             | `number`  | No       | Minimum cell voltage for scaling.                                  | `2.60`              |
-| `max_voltage`             | `number`  | No       | Maximum cell voltage for scaling.                                  | `3.65`              |
-| `show_min_max`            | `boolean` | No       | Highlight the cells with minimum and maximum voltage.              | `true`              |
-| `show_average`            | `boolean` | No       | Display average cell voltage in statistics.                        | `false`             |
-| `cell_background_color`   | `string`  | No       | Track background color. `gradient` or any CSS color string.        | `gradient`          |
-| `cell_background_opacity` | `number`  | No       | Background opacity for cell tracks (0.0-1.0).                      | `0.25`              |
-| `cell_bar_color`          | `string`  | No       | Bar color mode: `range`, `delta`, or hex color (custom).           | `range`             |
-| `cell_bar_opacity`        | `number`  | No       | Cell bar opacity (0.0-1.0).                                        | `0.6`               |
-| `cell_bar_top_color`      | `string`  | No       | Bar top color for `delta` mode (hex).                              | `#173117`           |
-| `cell_bar_bottom_color`   | `string`  | No       | Bar bottom color for `delta` mode (hex).                           | `#3c2222`           |
-| `soc_entity`              | `string`  | No       | State of Charge (SoC) sensor entity.                               |                     |
-| `watt_entity`             | `string`  | No       | Power sensor entity (positive = charging, negative = discharging). |                     |
-| `cell_diff_sensor`        | `string`  | No       | Cell voltage delta sensor (`mV` or `V`, detected via the unit).    |                     |
-| `temp_entity`             | `string`  | No       | Battery temperature sensor entity (`°C`, `°F` or `K`, as reported by Home Assistant). |                     |
-| `temp_mos_entity`         | `string`  | No       | MOSFET temperature sensor (detailed view, unit as reported by Home Assistant). |                     |
-| `cells[].resistance_entity` | `string` | No      | Resistance sensor per cell, shown in the cell list (detailed view). |                    |
-| `show_title_in_detail`    | `boolean` | No       | Show the card `title` in the detailed view.                        | `true`              |
-| `show_status`             | `boolean` | No       | Detailed view: overall status (Charging / Discharging / Balancing / Idle), derived from power/current and balancing state. | `false` |
-| `balance_led`             | `boolean` | No       | Detailed view: show cell balancing as an LED instead of "bal. on / bal. off". | `false`  |
-| `stat_heater_entity`      | `string`  | No       | Detailed view: heater switch / input_boolean / select, shown next to Charge, Discharge and Balance. |  |
-| `stat_heater_on` / `stat_heater_off` | `string` | No | Custom ON/OFF values for the heater entity (e.g. for selects).  |                     |
+| name                      | typ       | erforderlich | Beschreibung                                                    | Standard            |
+| ------------------------- | --------- | ------------ | --------------------------------------------------------------- | ------------------- |
+| `type`                    | `string`  | Ja           | Kartentyp. Muss `custom:bms-battery-cells-card-jkbms` sein.           |                     |
+| `title`                   | `string`  | Nein         | Titel, der oben in der Karte angezeigt wird. Ohne Titel wird ein Standardtitel in der Home-Assistant-Sprache verwendet. | z. B. `"Batterie Zellen"` |
+| `cells`                   | `list`    | Ja           | Liste der Zellen (jeweils mit Entität und optionalem Namen).    | 4 Beispiel-Zellen   |
+| `cells[].entity`          | `string`  | Ja           | Sensor-Entität der Zellspannung.                                |                     |
+| `cells[].name`            | `string`  | Nein         | Anzeigename der Zelle.                                          | Zell-Index          |
+| `show_legend`             | `boolean` | Nein         | Zeigt die Spannungs-Skala (Y-Achse) auf der linken Seite an.    | `true`              |
+| `container_padding`       | `number`  | Nein         | Innenabstand des Karten-Containers in Pixeln.                   | `16`                |
+| `card_height`             | `number`  | Nein         | Feste Höhe der Karte in Pixeln.                                 | `380`               |
+| `cell_gap`                | `number`  | Nein         | Abstand zwischen einzelnen Zellen in Pixeln.                    | `4`                 |
+| `show_values`             | `boolean` | Nein         | Zeigt die exakten Zellspannungen als Text an.                   | `true`              |
+| `show_values_on_top`      | `boolean` | Nein         | Zeigt Statistikwerte oberhalb der Icons an.                     | `false`             |
+| `enable_animations`       | `boolean` | Nein         | Aktiviert Lade- und Entlade-Animationen.                        | `true`              |
+| `min_voltage`             | `number`  | Nein         | Minimale Zellspannung für die Skalierung.                       | `2.60`              |
+| `max_voltage`             | `number`  | Nein         | Maximale Zellspannung für die Skalierung.                       | `3.65`              |
+| `show_min_max`            | `boolean` | Nein         | Markiert die Zellen mit minimaler und maximaler Spannung.       | `true`              |
+| `show_average`            | `boolean` | Nein         | Zeigt die durchschnittliche Zellspannung in den Statistiken an. | `false`             |
+| `cell_background_color`   | `string`  | Nein         | Zell Hintergrundfarbe: `gradient` oder CSS-Farbwert.            | `gradient`          |
+| `cell_background_opacity` | `number`  | Nein         | Zellhintergrund-Opacity (0.0-1.0).                              | `0.25`              |
+| `cell_bar_color`          | `string`  | Nein         | Balkenfarbe: `range`, `delta` oder HEX-Farbwert (custom).       | `range`             |
+| `cell_bar_opacity`        | `number`  | Nein         | Balken-Opacity (0.0-1.0).                                       | `0.6`               |
+| `cell_bar_top_color`      | `string`  | Nein         | Balken-Oberfarbe für `delta` (Hex).                             | `#173117`           |
+| `cell_bar_bottom_color`   | `string`  | Nein         | Balken-Unterfarbe für `delta` (Hex).                            | `#3c2222`           |
+| `soc_entity`              | `string`  | Nein         | Sensor-Entität für den Ladezustand (SoC).                       |                     |
+| `watt_entity`             | `string`  | Nein         | Leistungs-Sensor (positiv = Laden, negativ = Entladen).         |                     |
+| `cell_diff_sensor`        | `string`  | Nein         | Sensor für die Zellspannungs-Abweichung (`mV` oder `V`, Erkennung über die Einheit). |                     |
+| `temp_entity`             | `string`  | Nein         | Sensor-Entität für die Batterietemperatur (`°C`, `°F` oder `K`, wie von Home Assistant gemeldet). |                     |
+| `temp_mos_entity`         | `string`  | Nein         | MOSFET-Temperatursensor (Detailansicht, Einheit wie von Home Assistant gemeldet). |                     |
+| `cells[].resistance_entity` | `string` | Nein       | Widerstands-Sensor je Zelle, wird in der Zellliste angezeigt (Detailansicht). |                     |
+| `show_title_in_detail`    | `boolean` | Nein         | Zeigt den Kartentitel `title` in der Detailansicht an.          | `true`              |
+| `show_status`             | `boolean` | Nein         | Detailansicht: Gesamtstatus (Laden / Entladen / Balancing / Leerlauf), abgeleitet aus Leistung/Strom und Balancing-Status. | `false` |
+| `balance_led`             | `boolean` | Nein         | Detailansicht: Zell-Balancing als LED statt „bal. on / bal. off“ anzeigen. | `false`      |
+| `stat_heater_entity`      | `string`  | Nein         | Detailansicht: Heizungs-Schalter / input_boolean / select, neben Laden, Entladen und Balance. |  |
+| `stat_heater_on` / `stat_heater_off` | `string` | Nein | Eigene EIN/AUS-Werte für die Heizungs-Entität (z. B. bei Selects). |                     |
 
-> **Units:** Temperatures are shown in the unit of the entity (`°C`/`°F`/`K`). Cell voltages and the cell delta are normalized using the `unit_of_measurement` of the sensor (`V`/`mV`); sensors without a unit fall back to automatic detection.
+> **Einheiten:** Temperaturen werden in der Einheit der Entität angezeigt (`°C`/`°F`/`K`). Zellspannungen und das Zelldelta werden anhand der `unit_of_measurement` des Sensors (`V`/`mV`) normalisiert; Sensoren ohne Einheit werden weiterhin automatisch erkannt.
 
-### Example configuration
+### Beispielkonfiguration
 
-simple example:
+Einfaches Beispiel:
 
 ```yaml
 type: custom:bms-battery-cells-card-jkbms
-title: Battery Cells
+title: Batterie Zellen
 cells:
   - entity: sensor.cell_1
     name: "1"
@@ -265,7 +272,7 @@ cells:
     name: "4"
 ```
 
-advanced example:
+Erweitertes Beispiel:
 
 ```yaml
 type: custom:bms-battery-cells-card-jkbms
@@ -290,7 +297,7 @@ cell_diff_sensor: sensor.vrm_minimum_cell_voltage_batt_1
 temp_entity: sensor.vrm_battery_temperature_batt_1
 show_values_on_top: false
 enable_animations: true
-title: Battery Cells
+title: Batterie Zellen
 thicker_borders: true
 min_voltage: 2.6
 max_voltage: 3.65
@@ -301,43 +308,43 @@ show_average: false
 
 ### CSS Elements
 
-| Selector            | Description                                   |
-| :------------------ | :-------------------------------------------- |
-| `.header`           | Card header area.                             |
-| `.card-header`      | Header containing the title and statistics.   |
-| `.title`            | Card title.                                   |
-| `.stats`            | Container for statistic values.               |
-| `.stat-item`        | Individual statistic block.                   |
-| `.stat-label`       | Label of a statistic value.                   |
-| `.stat-value-row`   | Row containing icon and value.                |
-| `.vertical-layout`  | Vertical layout for icon/value.               |
-| `.main-container`   | Main container for the cells.                 |
-| `.cells-container`  | Container holding all cell elements.          |
-| `.legend-col`       | Voltage scale (Y-axis).                       |
-| `.cell-wrapper`     | Wrapper for a single cell.                    |
-| `.cell-item`        | Individual battery cell.                      |
-| `.min-cell`         | Highlights the cell with the lowest voltage.  |
-| `.max-cell`         | Highlights the cell with the highest voltage. |
-| `.custom-tooltip`   | Tooltip shown on click / hover.               |
-| `.cell-track-bg`    | Cell background with gradient.                |
-| `.cell-bar`         | Voltage bar of the cell.                      |
-| `.is-charging`      | Charging animation active.                    |
-| `.is-discharging`   | Discharging animation active.                 |
-| `.charging-overlay` | Animated overlay layer.                       |
-| `.cell-info-layer`  | Overlay layer for labels.                     |
-| `.cell-name-wrap`   | Container for the cell name.                  |
-| `.cell-name-badge`  | Badge displaying the cell name.               |
-| `.cell-val-wrap`    | Container for the voltage value.              |
-| `.cell-val-badge`   | Voltage value display.                        |
-| `.cell-voltage`     | Voltage value modifier.                       |
-| `ha-card`           | Home Assistant card container.                |
-| `ha-icon`           | Icons used in the statistics section.         |
+| Selector            | Description                               |
+| :------------------ | :---------------------------------------- |
+| `.header`           | Kopfbereich der Karte.                    |
+| `.card-header`      | Header mit Titel und Statistiken.         |
+| `.title`            | Karten-Titel.                             |
+| `.stats`            | Container für Statistikwerte.             |
+| `.stat-item`        | Einzelner Statistikblock.                 |
+| `.stat-label`       | Beschriftung der Statistik.               |
+| `.stat-value-row`   | Zeile mit Icon und Wert.                  |
+| `.vertical-layout`  | Vertikale Anordnung von Icon/Wert.        |
+| `.main-container`   | Hauptcontainer der Zellen.                |
+| `.cells-container`  | Container für alle Zell-Elemente.         |
+| `.legend-col`       | Spannungs-Skala (Y-Achse).                |
+| `.cell-wrapper`     | Wrapper einer einzelnen Zelle.            |
+| `.cell-item`        | Einzelne Batteriezelle.                   |
+| `.min-cell`         | Markierung der Zelle mit Minimalspannung. |
+| `.max-cell`         | Markierung der Zelle mit Maximalspannung. |
+| `.custom-tooltip`   | Tooltip bei Klick / Hover.                |
+| `.cell-track-bg`    | Hintergrund mit Farbverlauf.              |
+| `.cell-bar`         | Spannungs-Balken.                         |
+| `.is-charging`      | Lade-Animation aktiv.                     |
+| `.is-discharging`   | Entlade-Animation aktiv.                  |
+| `.charging-overlay` | Animiertes Overlay.                       |
+| `.cell-info-layer`  | Overlay für Labels.                       |
+| `.cell-name-wrap`   | Container für Zellnamen.                  |
+| `.cell-name-badge`  | Badge mit Zellnamen.                      |
+| `.cell-val-wrap`    | Container für Spannungswert.              |
+| `.cell-val-badge`   | Spannungs-Anzeige.                        |
+| `.cell-voltage`     | Kennzeichnung Spannungswert.              |
+| `ha-card`           | Home Assistant Kartencontainer.           |
+| `ha-icon`           | Icons in Statistikbereich.                |
 
-Adjust Header & Titel
+Header & Titel anpassen
 
 ```yaml
 type: custom:bms-battery-cells-card-jkbms
-title: Battery Cells
+title: Batterie Zellen
 cells:
   - entity: sensor.cell_1
     name: "1"
@@ -355,11 +362,11 @@ card_mod:
     }
 ```
 
-Point out Min-/Max-Cells
+Min-/Max-Zellen hervorheben
 
 ```yaml
 type: custom:bms-battery-cells-card-jkbms
-title: Battery Cells
+title: Batterie Zellen
 cells:
   - entity: sensor.cell_1
     name: "1"
@@ -378,11 +385,11 @@ card_mod:
     }
 ```
 
-Cell-Name present more discreetly
+Zellnamen dezenter darstellen
 
 ```yaml
 type: custom:bms-battery-cells-card-jkbms
-title: Battery Cells
+title: Batterie Zellen
 cells:
   - entity: sensor.cell_1
     name: "1"
@@ -398,11 +405,11 @@ card_mod:
     }
 ```
 
-Customize tooltip design (Touch, Hover)
+Tooltip Design anpassen (Touch, Hover)
 
 ```yaml
 type: custom:bms-battery-cells-card-jkbms
-title: Battery Cells
+title: Batterie Zellen
 cells:
   - entity: sensor.cell_1
     name: "1"
@@ -417,3 +424,7 @@ card_mod:
       letter-spacing: 0.4px;
     }
 ```
+
+## Unterstützen
+
+[![Unterstütze mich auf Ko-fi](https://img.shields.io/badge/Ko--fi-Unterst%C3%BCtze_mich-FF5E5B?style=flat-square&logo=ko-fi&logoColor=white)](https://ko-fi.com/xander29)
